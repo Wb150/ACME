@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ACME | Annual Fest 2026</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
+}
+:root{--gold:#d8b15a;--muted:#aaa}
+nav{
+ position:fixed;top:0;width:100%;z-index:10;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px 7%;
+ background:#090909dd;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{
+ min-height:100vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ padding:110px 20px 60px;
+ background:
+ radial-gradient(ellipse at 50% 45%,#674b202b,transparent 60%),
+ linear-gradient(#090909,#111);
+ position:relative;overflow:hidden;
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background-image:radial-gradient(#d8b15a44 1px,transparent 1px);
+ background-size:45px 45px;opacity:.25;
+ animation:stars 20s linear infinite;
+}
+@keyframes stars{to{transform:translateY(-45px)}}
+.hero>*{position:relative}
+.eyebrow{color:var(--gold);letter-spacing:6px;font-size:12px}
+.hero h1{
+ font-size:clamp(48px,10vw,105px);
+ line-height:1.05;margin:25px 0;
+ font-weight:900;letter-spacing:-3px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#bbb;max-width:600px;line-height:1.8}
+.btn{
+ display:inline-block;padding:15px 30px;
+ margin-top:30px;background:var(--gold);
+ color:#080808;text-decoration:none;
+ font-weight:bold;letter-spacing:1px;
+ transition:.3s;border:1px solid var(--gold);
+}
+.btn:hover{background:transparent;color:var(--gold)}
+section{padding:100px 8%}
+.section-tag{color:var(--gold);letter-spacing:5px;font-size:11px}
+.section-title{font-size:clamp(32px,6vw,55px);margin:18px 0 25px}
+.about{background:#101010;text-align:center}
+.about p{max-width:780px;margin:auto;color:#aaa;line-height:2}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;margin-top:50px;
+}
+.card{
+ padding:35px 25px;background:#171717;
+ border:1px solid #ffffff12;transition:.3s;
+}
+.card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card .symbol{font-size:35px;color:var(--gold);margin-bottom:20px}
+.card h3{margin-bottom:15px}
+.card p{font-size:14px;color:#aaa;line-height:1.7}
+.event{
+ text-align:center;
+ background:radial-gradient(ellipse at center,#4b35171c,transparent 65%);
+}
+.event-date{font-size:clamp(45px,8vw,85px);font-weight:900;color:var(--gold);margin:25px 0}
+.event-info{color:#bbb;line-height:2}
+.countdown{
+ display:flex;justify-content:center;gap:15px;
+ flex-wrap:wrap;margin-top:45px;
+}
+.time{
+ min-width:90px;padding:20px 12px;
+ background:#171717;border:1px solid #ffffff16;
+}
+.time strong{display:block;font-size:32px;color:var(--gold)}
+.time small{color:#999;letter-spacing:2px;font-size:10px}
+.schedule{background:#101010;text-align:center}
+.timeline{max-width:650px;margin:45px auto 0;text-align:left}
+.timeline-item{
+ padding:22px;border-left:2px solid var(--gold);
+ margin:0 0 20px 10px;background:#171717;
+}
+.timeline-item h3{color:var(--gold);margin-bottom:8px}
+.timeline-item p{color:#aaa;font-size:14px}
+.quote{text-align:center;background:#0b0b0b}
+.quote blockquote{
+ font-size:clamp(25px,5vw,45px);
+ line-height:1.5;max-width:850px;margin:30px auto;
+ font-weight:bold;
+}
+.quote blockquote span{color:var(--gold)}
+.contact{text-align:center;background:#151515}
+.contact p{color:#aaa;line-height:2}
+footer{
+ padding:35px 20px;text-align:center;
+ color:#777;background:#080808;font-size:12px;
+ border-top:1px solid #ffffff12;
+}
+.music{
+ position:fixed;bottom:20px;right:20px;z-index:20;
+ background:var(--gold);color:#090909;border:0;
+ padding:14px 18px;border-radius:50px;
+ cursor:pointer;font-weight:bold;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ nav{padding:17px 5%}
+ nav a{margin-left:10px;font-size:10px}
+ .logo{font-size:19px}
+ section{padding:75px 6%}
+ .hero h1{letter-spacing:-2px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">ACME.</div>
+ <div>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#event">EVENT</a>
+  <a href="#contact">CONTACT</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="eyebrow">ACME COMPUTER INSTITUTE PRESENTS</div>
+ <h1>ANNUAL<br><span>FEST 2026</span></h1>
+ <p>
+  One institute. Countless memories. Endless possibilities.
+  A celebration of talent, creativity, friendship and new beginnings.
+ </p>
+ <a href="#event" class="btn">EXPLORE THE EVENT</a>
+ <div style="margin-top:55px;color:#777;letter-spacing:4px;font-size:10px">
+  31 DECEMBER 2026 · GORAKHPUR
+ </div>
+</header>
+
+<section class="about" id="about">
+ <div class="reveal">
+  <div class="section-tag">WELCOME TO ACME</div>
+  <h2 class="section-title">More Than Just An Event.</h2>
+  <p>
+   ACME Annual Fest 2026 is a celebration of learning,
+   ambition, creativity and togetherness. It is a day to
+   recognise talent, create unforgettable memories and
+   welcome a new chapter with energy and excitement.
+   <br><br>
+   Every moment tells a story. Every smile creates a memory.
+   And every new beginning starts with a dream.
+  </p>
+ </div>
+
+ <div class="cards reveal">
+  <div class="card">
+   <div class="symbol">✦</div>
+   <h3>CREATIVITY</h3>
+   <p>A platform to express ideas, imagination and talent.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">★</div>
+   <h3>CELEBRATION</h3>
+   <p>Celebrate achievements, friendships and togetherness.</p>
+  </div>
+  <div class="card">
+   <div class="symbol">∞</div>
+   <h3>NEW BEGINNINGS</h3>
+   <p>Creating memories and looking forward to tomorrow.</p>
+  </div>
+ </div>
+</section>
+
+<section class="event" id="event">
+ <div class="reveal">
+  <div class="section-tag">SAVE THE DATE</div>
+  <h2 class="section-title">The Big Celebration</h2>
+  <div class="event-date">31.12.2026</div>
+  <div class="event-info">
+   THURSDAY<br>
+   09:00 AM – 06:00 PM<br>
+   ACME COMPUTER INSTITUTE
+  </div>
+
+  <div class="countdown">
+   <div class="time"><strong id="days">00</strong><small>DAYS</small></div>
+   <div class="time"><strong id="hours">00</strong><small>HOURS</small></div>
+   <div class="time"><strong id="minutes">00</strong><small>MINUTES</small></div>
+   <div class="time"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="schedule" id="schedule">
+ <div class="reveal">
+  <div class="section-tag">THE EXPERIENCE</div>
+  <h2 class="section-title">A Day To Remember</h2>
+  <p style="color:#999">The detailed program schedule will be announced soon.</p>
+
+  <div class="timeline">
+   <div class="timeline-item">
+    <h3>09:00 AM — Welcome</h3>
+    <p>Opening celebration and welcome ceremony.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>PROGRAM HIGHLIGHTS</h3>
+    <p>Performances, activities and celebrations. Detailed timings to be announced.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>06:00 PM — Closing</h3>
+    <p>Concluding moments of ACME Annual Fest 2026.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="quote">
+ <div class="reveal">
+  <div class="section-tag">THE SPIRIT OF ACME</div>
+  <blockquote>
+   "Great memories are made when
+   <span>great people come together.</span>"
+  </blockquote>
+  <p style="color:#777;letter-spacing:3px">ONE DAY. A THOUSAND MEMORIES.</p>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="reveal">
+  <div class="section-tag">GET IN TOUCH</div>
+  <h2 class="section-title">ACME COMPUTER INSTITUTE</h2>
+  <p>
+   Be a part of the celebration.<br>
+   Official Contact: 9415329020<br>
+   Website: acmegorakhpur.in
+  </p>
+  <a class="btn" href="https://acmegorakhpur.in" target="_blank">
+   VISIT OFFICIAL WEBSITE
+  </a>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">ACME.</div>
+ <p style="margin-top:15px">
+  © 2026 ACME COMPUTER INSTITUTE. ALL RIGHTS RESERVED.
+ </p>
+ <p style="margin-top:10px">ANNUAL FEST 2026 · MADE WITH CREATIVITY</p>
+</footer>
+
+<button class="music" id="musicBtn">♫ Music OFF</button>
+<audio id="bgMusic" loop>
+ <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Countdown
+function updateCountdown(){
+ const target=new Date("December 31, 2026 09:00:00").getTime();
+ const now=Date.now();
+ const diff=target-now;
+ if(diff<=0){
+  document.getElementById("days").textContent="00";
+  document.getElementById("hours").textContent="00";
+  document.getElementById("minutes").textContent="00";
+  document.getElementById("seconds").textContent="00";
+  return;
+ }
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
+ document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Scroll animations
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("show");
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Music toggle (starts only after user taps)
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+ if(music.paused){
+  try{
+   await music.play();
+   musicBtn.textContent="♫ Music ON";
+  }catch(e){
+   musicBtn.textContent="♫ Try Again";
+  }
+ }else{
+  music.pause();
+  musicBtn.textContent="♫ Music OFF";
+ }
+});
+</script>
+
+</body>
+</html>
